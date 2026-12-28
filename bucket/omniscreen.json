@@ -19,5 +19,12 @@
     },
     "autoupdate": {
         "url": "https://github.com/aditya8242/omniscreen-agent/releases/download/v$version/OmniScreen-Windows-Beta.zip"
-    }
+    },
+    "pre_uninstall": [
+        "Stop-Process -Name 'OmniScreen' -Force -ErrorAction SilentlyContinue",
+        "Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'OmniScreen' -ErrorAction SilentlyContinue"
+    ],
+    "post_uninstall": [
+        "if ($purge) { Remove-Item \"$env:LOCALAPPDATA\\OmniScreen\" -Recurse -Force -ErrorAction SilentlyContinue }"
+    ]
 }
