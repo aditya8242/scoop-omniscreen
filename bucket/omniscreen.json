@@ -1,0 +1,23 @@
+﻿{
+    "version": "0.9.6-beta",
+    "description": "Local-first cross-device screen time intelligence with exact interval union math.",
+    "homepage": "https://getomniscreen.vercel.app",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/aditya8242/omniscreen-agent/releases/download/v0.9.6-beta/OmniScreen-Windows-Beta.zip",
+    "hash": "a224ce3b0bc3b573a2c57f28fcdf0690ca12889c47d1ee0a94fc5dacdbc1f463",
+    "extract_dir": "OmniScreen",
+    "bin": "OmniScreen.exe",
+    "shortcuts": [
+        [
+            "OmniScreen.exe",
+            "OmniScreen"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/aditya8242/omniscreen-agent/releases",
+        "regex": "releases/tag/v([\\d.]+(?:-[a-zA-Z0-9.]+)?)"
+    },
+    "autoupdate": {
+        "url": "https://github.com/aditya8242/omniscreen-agent/releases/download/v$version/OmniScreen-Windows-Beta.zip"
+    }
+}
